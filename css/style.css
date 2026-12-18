@@ -56,3 +56,5 @@ input, select {
   color: var(--text);
 }
 :focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+.navbar nav a, .navbar nav a:visited { color: #fff; margin-left: 14px; text-decoration: none; font-weight: 500; }
+.navbar nav a:hover, .navbar nav a:focus { color: var(--yellow); text-decoration: underline; }
