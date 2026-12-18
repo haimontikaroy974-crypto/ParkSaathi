@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Parking | ParkSaathi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/report.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">ParkSaathi</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="find-parking.html">Find Parking</a>
+      <a href="report-parking.html">Report</a>
+      <a href="admin-login.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="report-wrap">
+    <h1>Report Parking Update</h1>
+    <p class="hint">
+      Help other drivers by reporting what you see. Reports are reviewed by a
+      verifier before they appear on the map.
+    </p>
+
+    <form id="report-form" novalidate>
+      <div class="field">
+        <label for="area-select">Parking location</label>
+        <select id="area-select" required>
+          <option value="">Loading...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="type-select">What are you reporting?</label>
+        <select id="type-select" required>
+          <option value="">Select...</option>
+          <option value="available">Parking available</option>
+          <option value="partially_occupied">Parking partially occupied</option>
+          <option value="full">Parking full</option>
+          <option value="blocked">Parking area blocked</option>
+          <option value="incorrect_info">Incorrect parking information</option>
+          <option value="restriction_problem">Parking restriction or access problem</option>
+        </select>
+      </div>
+
+      <div class="field" id="spaces-field">
+        <label for="spaces-input">Free spaces you can see (optional)</label>
+        <input id="spaces-input" type="number" min="0" step="1" inputmode="numeric">
+      </div>
+
+      <div class="field">
+        <label for="desc-input">Description (optional, max 500 characters)</label>
+        <textarea id="desc-input" rows="4" maxlength="500"></textarea>
+      </div>
+
+      <button id="submit-btn" type="submit">Submit Report</button>
+      <p id="form-msg" role="status" class="form-msg"></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
