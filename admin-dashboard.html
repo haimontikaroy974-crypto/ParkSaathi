@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | ParkSaathi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">ParkSaathi Admin</a>
+    <div class="nav-right">
+      <a href="find-parking.html" style="color:#fff">View public map</a>
+      <span id="who"></span>
+      <button id="logout-btn" type="button" class="secondary">Log out</button>
+    </div>
+  </header>
+
+  <main id="dash" class="dash" hidden>
+    <div id="toast" class="toast" role="status"></div>
+
+    <section>
+      <h1>Dashboard</h1>
+      <div id="stats" class="stats"></div>
+    </section>
+
+    <section>
+      <h2>Reports to review</h2>
+      <p class="hint">
+        Approving a report updates the public map. For "available" and "partially occupied"
+        reports, confirm the number of free spaces before approving.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Location</th><th>Report</th><th>Free spaces</th>
+              <th>Submitted</th><th>Notes</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="reports-body"></tbody>
+        </table>
+      </div>
+      <p id="no-reports" class="hint"></p>
+    </section>
+
+    <section>
+      <h2>Parking areas</h2>
+      <button id="add-area-btn" type="button">+ Add parking location</button>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead>
+            <tr>
+              <th>Location</th><th>Verification</th><th>Availability</th>
+              <th>Last updated</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="areas-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="area-form-section" hidden>
+      <h2 id="form-title">Add parking location</h2>
+      <form id="area-form" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" required></div>
+          <div class="field"><label for="f-locality">Locality</label><input id="f-locality" placeholder="e.g. Sitabuldi"></div>
+          <div class="field"><label for="f-address">Address / landmark</label><input id="f-address"></div>
+          <div class="field"><label for="f-cap">Total legal capacity</label><input id="f-cap" type="number" min="0" step="1" required></div>
+          <div class="field"><label for="f-lat">Latitude</label><input id="f-lat" type="number" step="any" required></div>
+          <div class="field"><label for="f-lng">Longitude</label><input id="f-lng" type="number" step="any" required></div>
+          <div class="field">
+            <label for="f-spaces">Free spaces right now (blank = unknown)</label>
+            <input id="f-spaces" type="number" min="0" step="1">
+          </div>
+          <div class="field checks">
+            <label>Vehicles allowed</label>
+            <label><input type="checkbox" id="v-car" checked> Car</label>
+            <label><input type="checkbox" id="v-two" checked> Two-wheeler</label>
+          </div>
+        </div>
+        <div class="field"><label for="f-restrict">Parking restrictions</label><input id="f-restrict" placeholder="e.g. No parking after 9 PM"></div>
+        <div class="field"><label for="f-desc">Description</label><textarea id="f-desc" rows="2"></textarea></div>
+        <button type="submit" id="save-area-btn">Save</button>
+        <button type="button" id="cancel-area-btn" class="secondary">Cancel</button>
+        <p class="hint">New locations start as <strong>pending</strong>. Verify them from the table after checking they are legal and accessible.</p>
+      </form>
+    </section>
+
+    <section id="history-section" hidden>
+      <h2 id="history-title">History</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Result</th><th>Free spaces</th><th>Notes</th><th>By (ID)</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

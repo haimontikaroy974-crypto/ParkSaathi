@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | ParkSaathi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">ParkSaathi</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="find-parking.html">Find Parking</a>
+      <a href="report-parking.html">Report</a>
+    </nav>
+  </header>
+
+  <main class="login-wrap">
+    <h1>Admin Login</h1>
+    <p class="hint">For authorized administrators and verifiers only.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button id="login-btn" type="submit">Log in</button>
+      <p id="login-msg" class="form-msg" role="status"></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

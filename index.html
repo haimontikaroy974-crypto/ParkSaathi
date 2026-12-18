@@ -3,23 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ParkSaathi</title>
+  <title>ParkSaathi | Find a Spot. Skip the Jam.</title>
+  <meta name="description" content="Find verified side-lane parking in Nagpur and skip the traffic jam.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <h1>ParkSaathi</h1>
-  <p>Find a Spot. Skip the Jam.</p>
-  <pre id="output">Loading...</pre>
+  <header class="navbar">
+    <a class="logo" href="index.html">ParkSaathi</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="find-parking.html">Find Parking</a>
+      <a href="#how">How It Works</a>
+      <a href="report-parking.html">Report</a>
+      <a href="admin-login.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Smart side-lane parking for Nagpur</p>
+        <h1>Find a Spot.<br><span class="hl">Skip the Jam.</span></h1>
+        <p class="lead">
+          Verified parking in the side lanes near busy main roads. Check availability
+          and last-updated time <strong>before</strong> you drive in.
+        </p>
+
+        <form id="hero-form" class="hero-search" role="search">
+          <label for="hero-input" class="sr-only">Destination</label>
+          <input id="hero-input" type="search" placeholder="Where are you going? e.g. Sitabuldi" autocomplete="off">
+          <button type="submit" class="btn-yellow">Find Parking</button>
+        </form>
+        <div class="hero-actions">
+          <a class="btn-outline" href="find-parking.html?locate=1">Use My Location</a>
+          <span class="chips">
+            Popular:
+            <a href="find-parking.html?q=Sitabuldi">Sitabuldi</a>
+            <a href="find-parking.html?q=Dharampeth">Dharampeth</a>
+            <a href="find-parking.html?q=Sadar">Sadar</a>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Illustration: a jammed main road and a free parking spot in a side lane">
+          <rect width="400" height="300" rx="22" fill="#FFF3C4"/>
+          <rect x="30" y="20" width="70" height="70" rx="8" fill="#fff"/>
+          <rect x="120" y="35" width="90" height="55" rx="8" fill="#fff"/>
+          <rect x="310" y="25" width="65" height="65" rx="8" fill="#fff"/>
+          <rect x="0" y="110" width="400" height="70" fill="#1F2A37"/>
+          <line x1="0" y1="145" x2="400" y2="145" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>
+          <rect x="25" y="120" width="46" height="20" rx="6" fill="#C62828"/>
+          <rect x="85" y="120" width="46" height="20" rx="6" fill="#EF6C00"/>
+          <rect x="145" y="120" width="46" height="20" rx="6" fill="#C62828"/>
+          <rect x="55" y="152" width="46" height="20" rx="6" fill="#C62828"/>
+          <rect x="115" y="152" width="46" height="20" rx="6" fill="#9E9E9E"/>
+          <rect x="175" y="152" width="46" height="20" rx="6" fill="#C62828"/>
+          <rect x="250" y="180" width="46" height="100" fill="#4B5563"/>
+          <rect x="270" y="190" width="6" height="14" fill="#fff" opacity=".8"/>
+          <rect x="270" y="212" width="6" height="14" fill="#fff" opacity=".8"/>
+          <circle cx="273" cy="240" r="22" fill="#FFC107" stroke="#1F2A37" stroke-width="3"/>
+          <text x="273" y="248" text-anchor="middle" font-size="24" font-weight="700" fill="#1F2A37" font-family="Arial, sans-serif">P</text>
+          <text x="30" y="215" font-size="14" font-weight="700" fill="#1F2A37" font-family="Arial, sans-serif">Main road: jammed</text>
+          <text x="305" y="262" font-size="14" font-weight="700" fill="#1F2A37" font-family="Arial, sans-serif">Side lane:</text>
+          <text x="305" y="280" font-size="14" font-weight="700" fill="#1F2A37" font-family="Arial, sans-serif">space free</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- LIVE STATS -->
+    <section class="stats-strip" aria-label="Platform statistics">
+      <div><span id="st-areas" class="n">-</span><span class="l">Verified parking areas</span></div>
+      <div><span id="st-free" class="n">-</span><span class="l">Free spaces (updated in last 15 min)</span></div>
+      <div><span id="st-loc" class="n">-</span><span class="l">Localities covered</span></div>
+    </section>
+
+    <!-- NEARBY HIGHLIGHTS -->
+    <section class="section">
+      <h2>Parking highlights</h2>
+      <p class="sub">Live from our database. Status is shown in text as well as colour.</p>
+      <div id="highlights" class="cards">
+        <p class="hint">Loading parking areas...</p>
+      </div>
+      <p class="center"><a class="btn-yellow link" href="find-parking.html">See all on the map</a></p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section alt">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><h3>Search</h3><p>Enter your destination or use your location.</p></div>
+        <div class="step"><span class="num">2</span><h3>Compare</h3><p>See verified side-lane parking, capacity and last-updated time.</p></div>
+        <div class="step"><span class="num">3</span><h3>Navigate</h3><p>Check the restrictions, then get directions in one tap.</p></div>
+        <div class="step"><span class="num">4</span><h3>Report</h3><p>Tell others what you saw. A verifier reviews it first.</p></div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section">
+      <h2>Why ParkSaathi</h2>
+      <div class="cards three">
+        <article class="benefit"><h3>Less circling</h3><p>Drivers go straight to side-lane parking instead of crawling along the main road.</p></article>
+        <article class="benefit"><h3>Verified and legal</h3><p>Only locations approved by an administrator appear. Restrictions are always shown.</p></article>
+        <article class="benefit"><h3>Honest freshness</h3><p>Information older than 15 minutes is marked <strong>Outdated</strong>. We never show unknown as available.</p></article>
+        <article class="benefit"><h3>Community powered</h3><p>Residents, shopkeepers and drivers report changes. Reports are reviewed before going live.</p></article>
+        <article class="benefit"><h3>Low cost</h3><p>No sensors or hardware. Just existing parking made visible.</p></article>
+        <article class="benefit"><h3>Works on any phone</h3><p>A fast web app. Nothing to install.</p></article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>Know a hidden parking lane?</h2>
+      <p>Help your neighbourhood. Report availability or an incorrect listing in under a minute.</p>
+      <a class="btn-dark" href="report-parking.html">Report parking</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <strong class="flogo">ParkSaathi</strong>
+        <p>Find a Spot. Skip the Jam.</p>
+        <p class="small">Built for Junction 2027, Round 1.<br>Problem: Hidden Parking in Nagpur's Side Lanes.</p>
+      </div>
+      <div>
+        <strong>Links</strong>
+        <p><a href="find-parking.html">Find Parking</a></p>
+        <p><a href="report-parking.html">Report Parking</a></p>
+        <p><a href="#how">How It Works</a></p>
+        <p><a href="admin-login.html">Admin Login</a></p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p><a href="mailto:haimontikaroy1@gmail.com">haimontikaroy1@gmail.com</a></p>
+        <p>Nagpur, Maharashtra, India</p>
+      </div>
+    </div>
+    <p class="disclaimer">
+      Availability can change before you arrive. Current listings are demo data for the
+      hackathon pilot. Please follow all posted parking restrictions.
+    </p>
+    <p class="small">&copy; <span id="yr"></span> ParkSaathi</p>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="js/config.js"></script>
   <script src="js/supabase.js"></script>
-  <script>
-    (async () => {
-      const { data, error } = await db.from("parking_areas").select("name, availability_status");
-      document.getElementById("output").textContent =
-        error ? "ERROR: " + error.message : JSON.stringify(data, null, 2);
-    })();
-  </script>
+  <script src="js/home.js"></script>
 </body>
 </html>
