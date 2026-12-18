@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParkSaathi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>ParkSaathi</h1>
+  <p>Find a Spot. Skip the Jam.</p>
+  <pre id="output">Loading...</pre>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script>
+    (async () => {
+      const { data, error } = await db.from("parking_areas").select("name, availability_status");
+      document.getElementById("output").textContent =
+        error ? "ERROR: " + error.message : JSON.stringify(data, null, 2);
+    })();
+  </script>
+</body>
+</html>
