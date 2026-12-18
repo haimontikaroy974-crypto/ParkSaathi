@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Parking | ParkSaathi</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">ParkSaathi</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="find-parking.html">Find Parking</a>
+      <a href="report-parking.html">Report</a>
+      <a href="admin-login.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <h1>Find Parking</h1>
+
+      <div class="search-row">
+        <label for="search-input" class="sr-only">Destination or locality</label>
+        <input id="search-input" type="search" placeholder="Destination, e.g. Sitabuldi">
+        <button id="search-btn" type="button">Search</button>
+      </div>
+      <button id="locate-btn" type="button" class="secondary full">Use My Location</button>
+
+      <div class="filters">
+        <div>
+          <label for="vehicle-filter">Vehicle</label>
+          <select id="vehicle-filter">
+            <option value="all">All</option>
+            <option value="car">Car</option>
+            <option value="two-wheeler">Two-wheeler</option>
+          </select>
+        </div>
+        <div>
+          <label for="avail-filter">Availability</label>
+          <select id="avail-filter">
+            <option value="all">All</option>
+            <option value="spaces">Has spaces (recent)</option>
+            <option value="fresh">Recently updated only</option>
+          </select>
+        </div>
+        <div>
+          <label for="dist-filter">Distance</label>
+          <select id="dist-filter">
+            <option value="0">Any</option>
+            <option value="1">Within 1 km</option>
+            <option value="2">Within 2 km</option>
+            <option value="5">Within 5 km</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="ref-info" class="hint"></p>
+      <p id="status-msg" class="hint" role="status">Loading parking areas...</p>
+
+      <ul id="results" class="results"></ul>
+
+      <div class="legend" aria-label="Marker legend">
+        <strong>Legend</strong>
+        <span><i class="dot g"></i> Available (recent)</span>
+        <span><i class="dot o"></i> Limited (recent)</span>
+        <span><i class="dot r"></i> Full / Unavailable</span>
+        <span><i class="dot x"></i> Unknown / Outdated</span>
+      </div>
+      <p class="hint">
+        Availability can change before you arrive. Information older than 15 minutes is
+        marked <strong>Outdated</strong>. Demo data shown for the hackathon.
+      </p>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map" aria-label="Parking map"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
